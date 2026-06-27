@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greek Isles Cruise Plan — September 2026</title>
+<meta name="description" content="7-Night Royal Caribbean Greek Isles Cruise Itinerary with baby-friendly excursion options">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f5f7fa;color:#1a1a2e;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const{useState}=React;
+
+const DAYS=[
+{day:1,title:"Embarkation — Civitavecchia (Rome)",port:"Rome, Italy",icon:"🚢",type:"embark",
+summary:"Board Odyssey of the Seas and settle in.",
+tips:["Arrive at least a day early to avoid flight-delay stress — especially with infants.","Civitavecchia is ~1 hour from central Rome by train. Stay near Termini station.","Board as early as possible (typically noon). Ship is empty — great time to explore.","RC does NOT offer nursery for infants under 6 months. Babies 6–36 months can use Royal Babies & Tots (free). Verify at Adventure Ocean desk.","Request a crib (Pack 'n Play) from your stateroom attendant immediately."],
+babyTip:"Bring outlet covers, corner guards, portable sound machine. Baby-proof the cabin on arrival. High chairs available in all dining venues.",
+options:[]},
+
+{day:2,title:"Sea Day",port:"At Sea",icon:"🌊",type:"sea",
+summary:"Full day to enjoy the ship and prep for 4 packed port days ahead.",
+tips:["Odyssey has Solarium (adults-only — take turns!), SeaPlex, North Star pod, and trivia at Schooner Bar.","Download offline maps for all ports on your phone while you have Wi-Fi.","Book specialty restaurants today — Giovanni's and Teppanyaki fill up on sea days.","Pool deck early (before 9am) or use baby splash areas to avoid crowds.","Visit Shore Excursions desk to finalize any last-minute bookings."],
+babyTip:"Bring swim diapers — required and the ship shop charges premium. Solarium is adult-only so take turns.",
+options:[]},
+
+{day:3,title:"Santorini, Greece",port:"Tender Port — Fira",icon:"🏛️",type:"port",
+summary:"Crown jewel of the cruise. Stunning but logistically challenging with babies. Multiple great options depending on your priorities.",
+tips:["⚠️ TENDER PORT: Ship anchors offshore → small boats to Old Port. Get tender tickets early, line up 30 min before first tender.","Since 2025, Santorini limits cruise visitors to ~8,000/day — much less chaotic than before.","Cable car: €6 each way, 5 min ride, runs every 10 min. Can have long lines — go early.","🚫 DO NOT bring a stroller. Every forum agrees: baby carrier only. Pumice cobblestones and steps everywhere.","September heat + white building reflection = intense sun. Hats, sunscreen, water essential."],
+babyTip:"Baby carrier is mandatory. Muslin blanket for shade. Nursing: no private facilities in towns, but cafes are accommodating. Cable car is safe with babies in carriers.",
+options:[
+{name:"Ultimate Santorini Day + Royal Beach Club",tag:"⭐ Top Pick for Families",price:"~$284/adult, ~$199/child (often 30% off)",duration:"Full day (8 hrs)",babyRating:5,bookVia:"Royal Caribbean app / Cruise Planner",
+description:"RC's brand-new 2026 all-inclusive excursion. Coach transport to Oia (1.5 hrs) → Fira (1.5 hrs) → Royal Beach Club at Vlychada beach (afternoon). Includes food, beer, wine, soft drinks, loungers, umbrellas, Wi-Fi. No cable car hassle.",
+pros:["Eliminates all logistics (transport, cable car lines, food)","Beach club has shade, loungers, calm pace — ideal for babies","See both Oia AND Fira without DIY stress","Greek buffet with gyros, souvlaki, frozen yogurt included"],
+cons:["Pricey (~$284/adult before discounts)","Structured schedule — less flexibility","Black sand gets scorching hot — bring beach shoes","RC beverage package does NOT work here"]},
+{name:"DIY: Cable Car → Fira Only",tag:"💰 Budget Pick",price:"~€15–25pp (cable car + snacks)",duration:"3–4 hours",babyRating:4,bookVia:"No booking needed",
+description:"Tender to Old Port → cable car up to Fira → wander caldera-view streets, grab Greek coffee, shop, take photos → cable car back. Simple and low-stress. Skip Oia.",
+pros:["Cheapest option — still see iconic Santorini","Go at your own pace, leave when baby is done","Fira has the same white-and-blue views with less crowd pressure","Easy to cut short if needed"],
+cons:["Cable car lines can be 30–60 min on busy days","Fira streets are steep, not stroller-friendly","No beach time","Limited to just one town"]},
+{name:"Private Island Tour (Viator / Santoriginal)",tag:"🏆 Best Overall Experience",price:"€85–180pp (private car + guide)",duration:"5–6 hours",babyRating:4,bookVia:"Viator, Santoriginal Tours, GetYourGuide",
+description:"Private driver picks you up at port (bypasses cable car entirely). AC vehicle visits Oia, Fira, Pyrgos village, a winery, and/or Perissa Beach. Fully customizable. Many operators provide car seats on request.",
+pros:["Skip cable car lines entirely — huge win with babies","AC vehicle = baby can nap between stops","Fully flexible — adjust on the fly if baby melts down","See more of the island than any other option","Many include wine tasting and photo stops"],
+cons:["More expensive than DIY","Need to coordinate with tender timing","Quality varies — book 4.8+ rated guides"]},
+{name:"Akrotiri Ruins + Winery",tag:"🏺 History + Wine",price:"€65–120pp (tour) or ~€25 DIY",duration:"4–5 hours",babyRating:3,bookVia:"Viator, cruise line, local operators",
+description:"Visit the 'Pompeii of the Aegean' — a Bronze Age Minoan settlement preserved under volcanic ash. Fully covered/sheltered site (unlike Pompeii!). Then stop at Santo Wines or Venetsanos Winery for tasting with caldera views.",
+pros:["Akrotiri is sheltered — shade and cooler than outdoor ruins","Less crowded than Oia/Fira","Winery stops are relaxed and scenic","Genuinely fascinating archaeology"],
+cons:["Requires taxi/private transfer from port","Baby may not enjoy 1.5 hrs of ruins","Winery with babies = parents taking turns","Misses the iconic Oia/Fira views"]},
+{name:"Catamaran / Sailing Cruise",tag:"⛵ On the Water",price:"€95–200pp (semi-private or private)",duration:"4–5 hours",babyRating:2,bookVia:"Santorini View, Viator, GetYourGuide",
+description:"Sail around the caldera on a catamaran with BBQ meal, wine, and swimming stops at hot springs and Red/White beaches. Some boats have a cabin below deck for baby naps.",
+pros:["Unique perspective of Santorini from the water","Food and drinks included","Some boats have shaded cabins for baby naps","Swimming stops in crystal-clear water"],
+cons:["⚠️ Risky with infants — no life jackets for babies on most boats","Sea can be choppy — baby may not tolerate","Tight timing with cruise ship tender schedule","Not recommended by most family forums for under-1s"]}
+]},
+
+{day:4,title:"Kusadasi (Ephesus), Turkey",port:"Docks directly — walk off ship",icon:"🏛️",type:"port",
+summary:"Unanimous #1 must-do of the entire cruise. Ancient Ephesus is breathtaking. The only question is how you get there.",
+tips:["Ship docks directly — no tender needed. Easy on/off with baby gear.","Ephesus is a 20-min drive from port. Start as early as possible to beat the heat.","September can hit 90°F+ with zero shade at the ruins.","Ancient marble streets are uneven — NOT stroller-accessible. Baby carrier required.","Carpet shop stops are common on tours — you can politely decline."],
+babyTip:"Baby carrier only at Ephesus. Muslin blanket for shade. Main path is downhill (guides start at top gate). Bring lots of water. Basic restrooms at exits. Private tour vehicle works for nursing stops.",
+options:[
+{name:"Private Ephesus Tour (Third-Party)",tag:"⭐ Top Pick — Consensus #1",price:"$30–65pp (infants free)",duration:"4–5 hours",babyRating:5,bookVia:"Viator, TripAdvisor, GetYourGuide",
+description:"Private licensed guide + AC vehicle + driver pick you up at port. Skip-the-line entry to Ephesus, House of the Virgin Mary, Temple of Artemis. Set your own pace. Most operators have 4.9+ stars.",
+pros:["Fraction of the price of RC's excursion","Go at YOUR pace — if baby is done, you leave","Skip-the-line = less waiting in the heat","Infant car seats available on request from most operators","Guide brings Celsus Library, Great Theatre to life"],
+cons:["Quality varies — book 4.8+ rated operators only","Still hot and uneven terrain regardless","Carpet shop detour is common (you can skip)"]},
+{name:"Royal Caribbean Ephesus Excursion",tag:"🛡️ Guaranteed Ship Return",price:"~$100–150pp",duration:"5–6 hours",babyRating:3,bookVia:"Royal Caribbean Cruise Planner",
+description:"RC's official group bus tour to Ephesus with licensed guide. Larger groups (30–50 people), fixed pace, guaranteed return to ship.",
+pros:["Ship-return guarantee — boat won't leave without you","No booking logistics to manage","Licensed guide included"],
+cons:["2–3x more expensive than private tours","Large group = slower pace, less flexibility","Fixed schedule doesn't accommodate baby needs"]},
+{name:"Ephesus + Şirince Village",tag:"🍷 Ruins + Wine Village",price:"$50–90pp (private tour)",duration:"5–6 hours",babyRating:4,bookVia:"Viator, local operators",
+description:"After Ephesus, visit charming hilltop village of Şirince — known for fruit wines, cobblestone streets, and relaxed atmosphere. Baby rests in AC car between stops.",
+pros:["Two distinct experiences in one day","Şirince is relaxed — wine tasting + village stroll","Baby naps in car between stops","Less touristy than carpet-shop detour"],
+cons:["Adds 30 min driving each way","Longer day overall — 6+ hours","Village has some hilly cobblestone streets"]},
+{name:"Skip Ephesus — Beach + Town",tag:"🏖️ Relaxed Alternative",price:"~€10–20 (taxi + beach)",duration:"Flexible",babyRating:5,bookVia:"No booking needed",
+description:"If ruins feel like too much with infants, Kusadasi's Ladies Beach is 2.5 km south — sandy, calm water, sunbed rentals. Or walk the waterfront shops and grab fresh fish at harbor cafes.",
+pros:["Zero stress — just beach and relax","Sandy beach with calm water great for babies","Waterfront cafes have amazing seafood","Go back to ship whenever you want"],
+cons:["You'll miss Ephesus — the consensus #1 experience","Town shopping is very touristy","Less culturally rich than other options"]}
+]},
+
+{day:5,title:"Mykonos, Greece",port:"Docks at New Port or Old Port (varies)",icon:"🏖️",type:"port",
+summary:"Iconic windmills, Little Venice, beautiful beaches. Easier than Santorini with babies.",
+tips:["If docked at New Port (Tourlos), take SeaBus (€2/person, 8 min). Runs continuously.","If tendered to Old Port, you're already in town.","September = lighter crowds and warm water. Great timing.","Greek restaurants are extremely baby-welcoming.","Ask for menu prices before ordering at Little Venice — overcharging reported."],
+babyTip:"Compact stroller works on main paths but carrier is better for maze-like alleys. Beaches have sunbed/umbrella rentals (€10–15/set) — perfect baby shade. Ornos has a pharmacy nearby.",
+options:[
+{name:"DIY: Mykonos Town + Beach",tag:"⭐ Top Pick — What Most People Do",price:"~€10–30 (SeaBus + taxi to beach)",duration:"Full day",babyRating:5,bookVia:"No booking needed",
+description:"Morning: walk Chora — Windmills, Little Venice, white-washed alleys. Gyro for lunch. Afternoon: taxi/bus to Ornos or Platis Gialos beach. Simple and perfect.",
+pros:["Easiest port to DIY on the itinerary","Chora is compact — see everything in 2–3 hours","Beaches have full amenities — sunbeds, restaurants, calm water","Completely flexible pace","September = uncrowded beaches, warm sea"],
+cons:["No guide or structure","Little Venice can be pricey","Bus schedules can be infrequent in shoulder season"]},
+{name:"Family Beach Day (Ornos / Platis Gialos)",tag:"🏖️ Best for Baby Relaxation",price:"~€15–30 (taxi + sunbed)",duration:"Full day",babyRating:5,bookVia:"No booking needed",
+description:"Skip town, head straight to a family beach. Ornos and Platis Gialos have shallow water, soft sand, sunbed rentals, beachfront restaurants, and a nearby pharmacy.",
+pros:["Most relaxed option of the entire cruise","Shallow, calm water perfect for babies","Full amenities — food, shade, restrooms","Ornos has a pharmacy for baby supplies","10 min by taxi from port"],
+cons:["Misses iconic Mykonos Town","Sunbed rental adds up (€15–20/set)","Beach can get busy by midday"]},
+{name:"Kids Love Greece Private Tour",tag:"👨‍👩‍👧 Family-Curated",price:"~€60–120pp",duration:"3–4 hours",babyRating:4,bookVia:"kidslovegreece.com",
+description:"Private family walking tour of Mykonos Town with food stops (pastries, cheese pies) and optional mosaic workshop. Designed specifically for cruise families.",
+pros:["Designed specifically for families with kids","Food tastings — pastries, cheese pies, treats","Mosaic workshop is unique hands-on activity","Guide handles navigation and timing"],
+cons:["More expensive than DIY","Schedule may not suit baby's nap time","Workshop better for older kids than infants"]},
+{name:"Delos Archaeological Island",tag:"🏺 History Buffs Only",price:"€20–25 ferry + €12 entry",duration:"4–5 hours",babyRating:1,bookVia:"Ferry ticket offices at port",
+description:"UNESCO site — birthplace of Apollo. 30-min ferry to uninhabited island, walk among ancient temples, Terrace of Lions.",
+pros:["World-class archaeological site","Fascinating for history lovers","Unique experience unavailable elsewhere"],
+cons:["⚠️ NOT recommended with babies under 1","30-min ferry each way — tight schedule","Zero shade, no facilities, no shops","Extensive walking on exposed ruins"]}
+]},
+
+{day:6,title:"Naples, Italy",port:"Docks directly — walkable to city center",icon:"🌋",type:"port",
+summary:"Most options of any port. Pompeii, Amalfi, Capri, Sorrento, or Naples itself. Pick ONE — don't try to combine.",
+tips:["Ship docks right in Naples harbor — 10 min walk to city center. Easiest port access of the trip.","🚫 DO NOT combine Pompeii + Amalfi in one day — forums universally say it's exhausting and you rush both.","Private drivers from port run €200–350 for the day (split among party).","Circumvesuviana train to Pompeii is cheap (~€4) but crowded, dirty, stressful with babies.","September heat is real — factor into every decision."],
+babyTip:"If booking a private driver, confirm infant car seat (most provide on request). Amalfi road is winding — pack for carsickness. Bring snacks and bottles for 6–7 hr excursions. Naples city is very stroller-friendly on main streets.",
+options:[
+{name:"Private Amalfi Coast Scenic Drive",tag:"⭐ Top Pick with Babies",price:"€200–350 for private car (split among party)",duration:"6–7 hours",babyRating:5,bookVia:"Viator, DriverInRome, local operators",
+description:"Private driver takes you along the stunning coastal road. Photo stops at Positano, free time in Sorrento (limoncello, shopping, gelato), optional Amalfi town or Ravello. Baby sleeps in car seat between stops.",
+pros:["Baby sleeps in car seat between gorgeous stops","Most beautiful scenery of the entire cruise","Flexible pace — stop or skip anything","Sorrento is walkable and charming","Forum parents call this their best port day"],
+cons:["1.5 hr drive each way to Amalfi Coast","Winding road — carsickness risk","No historical/archaeological content","More expensive (but splits well)"]},
+{name:"Pompeii with Private Guide",tag:"🏆 Bucket List — Best for History",price:"€50–100pp (guide + transport)",duration:"4–5 hours",babyRating:3,bookVia:"Viator, LivTours, GetYourGuide",
+description:"Private guided tour of Pompeii highlights — Forum, House of the Faun, amphitheater, plaster casts. Guide makes it efficient (2.5 hrs). Back to ship by early afternoon.",
+pros:["Once-in-a-lifetime historical experience","Private guide = efficient route","Back to ship by early afternoon","Children under 18 enter free with ID","30 min from port — short transfer"],
+cons:["NOT stroller-friendly — uneven ancient streets","September heat with zero shade is brutal","Baby won't appreciate it — this is for you","Carrying baby in carrier for 2.5+ hrs in heat"]},
+{name:"Capri Island by Boat",tag:"🌊 Island Paradise",price:"€80–150pp (boat) or €25 ferry DIY",duration:"6–7 hours",babyRating:3,bookVia:"Viator, Kiss From Italy, local boats",
+description:"Ferry or private boat to Capri (1 hr). Funicular up to Capri town, Gardens of Augustus, the piazzetta. Optional Blue Grotto (weather permitting). Private boats include swimming stops.",
+pros:["Capri is stunning and glamorous","Funicular is fun and easy","Private boat = flexible swimming stops","Blue Grotto is magical if conditions allow"],
+cons:["Ferry + funicular logistics complex with babies","Capri is expensive — premium prices for everything","Tight timing for cruise departure","Blue Grotto rowboat transfer NOT baby-safe"]},
+{name:"Pompeii + Sorrento Combo",tag:"🏛️ History + Coastal Charm",price:"€69–120pp (private tour)",duration:"6–7 hours",babyRating:3,bookVia:"Viator, DriverInRome, LivTours",
+description:"Morning at Pompeii (2.5 hrs), then drive to Sorrento for lunch and a leisurely afternoon. The most popular combo for first-time visitors.",
+pros:["Best-of-both-worlds — history AND beauty","Sorrento is a great palate cleanser after ruins","Limoncello tasting, gelato, sea views","Well-paced with natural break between"],
+cons:["Long day (6–7 hrs) — tiring with infants","Pompeii challenges still apply","Driving between sites adds time"]},
+{name:"Stay in Naples — Pizza + City Walk",tag:"🍕 Low-Key & Delicious",price:"Free–€30 (just food)",duration:"Flexible",babyRating:5,bookVia:"No booking needed",
+description:"Walk off the ship into one of the world's greatest food cities. Authentic Neapolitan pizza, waterfront at Castel dell'Ovo, UNESCO historic center, gelato at Piazza del Plebiscito.",
+pros:["Zero logistics — walk off ship, you're there","Best pizza in the world, literally","Stroller-friendly on main streets","Completely flexible schedule","Cheapest option — spend money on food"],
+cons:["Misses Pompeii, Amalfi, Capri","Naples city center can feel hectic","Some areas require street-smarts","Less 'wow factor' than coastal options"]},
+{name:"Herculaneum + Mt. Vesuvius",tag:"🌋 Underrated Alternative",price:"€70–130pp (private tour)",duration:"5–6 hours",babyRating:2,bookVia:"Viator, LivTours",
+description:"Herculaneum is smaller, better-preserved, and less crowded than Pompeii. Then drive up Vesuvius for crater views. A strong alternative for history lovers.",
+pros:["Herculaneum more intact than Pompeii — original wood, frescoes","Far fewer crowds","Vesuvius views are spectacular","Compact site = shorter visit"],
+cons:["⚠️ Vesuvius hike NOT baby-friendly — steep gravel path","Same terrain issues as Pompeii","Need to carry baby all day","Less famous — may feel like 'Pompeii lite'"]}
+]},
+
+{day:7,title:"Sea Day",port:"At Sea — returning to Rome",icon:"🌊",type:"sea",
+summary:"Final sea day. Relax, pack, enjoy the last day on the ship.",
+tips:["Enjoy pools one last time. Catch a show at Two70 or Royal Theater.","Try restaurants you missed — farewell dinner is usually a special menu.","Set luggage outside door by designated time (usually 10pm).","Ship's Photo Gallery has all your voyage photos for purchase.","Open decks at sunset = gorgeous final family photos."],
+babyTip:"Start adjusting baby to home time zone. Keep diaper bag packed for debarkation. Carry-on: diapers, clothes, bottles, formula, passports, snacks.",
+options:[]},
+
+{day:8,title:"Disembarkation — Civitavecchia",port:"Rome, Italy",icon:"🏠",type:"embark",
+summary:"Head home or extend with a stay in Rome.",
+tips:["Self-assist debarkation starts ~7am (carry own bags, leave first).","With babies, many prefer later assisted debarkation — less rushing.","Train: Civitavecchia to Roma Termini every 30 min (~€5–15).","If you have time: Villa Borghese gardens are great for babies.","Book an afternoon flight to allow buffer time from port."],
+babyTip:"Keep ALL baby essentials in carry-on — not checked luggage. Debarkation involves long waits.",
+options:[]}
+];
+
+const PACKING=[
+{item:"Baby carrier (Ergobaby, BabyBjorn)",cat:"Must-Have"},
+{item:"Compact folding stroller (Mykonos/Naples)",cat:"Must-Have"},
+{item:"Swim diapers (ship charges premium)",cat:"Must-Have"},
+{item:"Reef-safe baby sunscreen SPF 50+",cat:"Must-Have"},
+{item:"Wide-brim sun hats",cat:"Must-Have"},
+{item:"Portable white noise machine",cat:"Must-Have"},
+{item:"Outlet covers & corner guards",cat:"Must-Have"},
+{item:"Lightweight muslin blankets",cat:"Must-Have"},
+{item:"Formula / baby food (ship has limited)",cat:"Must-Have"},
+{item:"Beach shoes for volcanic sand",cat:"Recommended"},
+{item:"Portable clip fan for carrier",cat:"Recommended"},
+{item:"Collapsible water bottles",cat:"Recommended"},
+{item:"Baby Tylenol & first aid kit",cat:"Recommended"},
+{item:"Waterproof phone pouch (tenders)",cat:"Nice to Have"},
+{item:"Portable bottle warmer",cat:"Nice to Have"},
+{item:"Travel blackout shades for cabin",cat:"Nice to Have"},
+];
+
+function BabyDots({rating}){
+return React.createElement("span",{style:{display:"inline-flex",gap:2,marginLeft:6}},
+[1,2,3,4,5].map(i=>React.createElement("span",{key:i,style:{width:10,height:10,borderRadius:"50%",display:"inline-block",background:i<=rating?"#16a34a":"#e5e7eb"}}))
+);
+}
+
+function OptionCard({opt,isExpanded,onToggle}){
+const tagColors={"⭐":{bg:"#fef3c7",border:"#f59e0b",text:"#92400e"},"💰":{bg:"#ecfdf5",border:"#10b981",text:"#065f46"},"🏆":{bg:"#eff6ff",border:"#3b82f6",text:"#1e40af"},"🏺":{bg:"#faf5ff",border:"#a855f7",text:"#6b21a8"},"⛵":{bg:"#f0f9ff",border:"#0ea5e9",text:"#0c4a6e"},"🛡":{bg:"#f8fafc",border:"#94a3b8",text:"#334155"},"🍷":{bg:"#fdf2f8",border:"#ec4899",text:"#9d174d"},"🏖":{bg:"#f0fdfa",border:"#14b8a6",text:"#134e4a"},"👨":{bg:"#fefce8",border:"#eab308",text:"#713f12"},"🌊":{bg:"#eff6ff",border:"#3b82f6",text:"#1e3a5f"},"🏛":{bg:"#fef2f2",border:"#f87171",text:"#991b1b"},"🍕":{bg:"#fff7ed",border:"#f97316",text:"#9a3412"},"🌋":{bg:"#fafaf9",border:"#a8a29e",text:"#44403c"}};
+const emoji=[...opt.tag][0];
+const colors=tagColors[emoji]||tagColors["🏺"];
+
+return React.createElement("div",{style:{border:`1.5px solid ${isExpanded?colors.border:"#e2e5ea"}`,borderRadius:12,marginBottom:10,background:isExpanded?colors.bg:"white",transition:"all 0.2s",overflow:"hidden"}},
+React.createElement("button",{onClick:onToggle,style:{width:"100%",padding:"14px 16px",border:"none",background:"transparent",cursor:"pointer",textAlign:"left",display:"flex",flexDirection:"column",gap:6}},
+React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",width:"100%"}},
+React.createElement("span",{style:{fontSize:16,fontWeight:700,color:"#1a1a2e"}},opt.name),
+React.createElement("span",{style:{fontSize:18,transform:isExpanded?"rotate(180deg)":"rotate(0deg)",transition:"transform 0.2s"}},"▾")
+),
+React.createElement("div",{style:{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}},
+React.createElement("span",{style:{fontSize:11,fontWeight:700,padding:"3px 8px",borderRadius:6,background:colors.border+"22",color:colors.text}},opt.tag),
+React.createElement("span",{style:{fontSize:12,color:"#6b7280"}},opt.price),
+React.createElement("span",{style:{fontSize:12,color:"#6b7280"}},"· "+opt.duration),
+React.createElement("span",{style:{fontSize:11,color:"#6b7280",display:"inline-flex",alignItems:"center"}},"Baby-friendly ",React.createElement(BabyDots,{rating:opt.babyRating}))
+)
+),
+isExpanded&&React.createElement("div",{style:{padding:"0 16px 16px"}},
+React.createElement("p",{style:{fontSize:14,color:"#374151",margin:"0 0 12px",lineHeight:1.6}},opt.description),
+React.createElement("div",{style:{fontSize:12,color:"#6b7280",marginBottom:12}},React.createElement("strong",null,"Book via: "),opt.bookVia),
+React.createElement("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}},
+React.createElement("div",null,
+React.createElement("div",{style:{fontSize:12,fontWeight:700,color:"#16a34a",marginBottom:6,textTransform:"uppercase",letterSpacing:1}},"Pros"),
+opt.pros.map((p,i)=>React.createElement("div",{key:i,style:{fontSize:13,color:"#374151",padding:"3px 0",display:"flex",gap:6}},React.createElement("span",{style:{color:"#16a34a",flexShrink:0}},"✓")," ",p))
+),
+React.createElement("div",null,
+React.createElement("div",{style:{fontSize:12,fontWeight:700,color:"#dc2626",marginBottom:6,textTransform:"uppercase",letterSpacing:1}},"Cons"),
+opt.cons.map((c,i)=>React.createElement("div",{key:i,style:{fontSize:13,color:"#374151",padding:"3px 0",display:"flex",gap:6}},React.createElement("span",{style:{color:"#dc2626",flexShrink:0}},"✗")," ",c))
+)
+)
+)
+);
+}
+
+function App(){
+const[activeDay,setActiveDay]=useState(0);
+const[showPacking,setShowPacking]=useState(false);
+const[expanded,setExpanded]=useState({});
+const current=DAYS[activeDay];
+const toggleOption=idx=>setExpanded(prev=>({...prev,[activeDay+"-"+idx]:!prev[activeDay+"-"+idx]}));
+
+return React.createElement("div",{style:{maxWidth:840,margin:"0 auto",padding:"20px 16px",minHeight:"100vh"}},
+// Header
+React.createElement("div",{style:{textAlign:"center",marginBottom:28,padding:"24px 16px",background:"linear-gradient(135deg,#0d1b4a 0%,#1b3a6b 50%,#2a6fa8 100%)",borderRadius:14,color:"white"}},
+React.createElement("div",{style:{fontSize:11,letterSpacing:3,textTransform:"uppercase",opacity:.6,marginBottom:2}},"Royal Caribbean · Odyssey of the Seas"),
+React.createElement("h1",{style:{margin:"6px 0",fontSize:24,fontWeight:700}},"7-Night Greek Isles Cruise"),
+React.createElement("div",{style:{fontSize:14,opacity:.8}},"September 2026 · Rome → Santorini → Kusadasi → Mykonos → Naples → Rome"),
+React.createElement("div",{style:{marginTop:10,display:"inline-flex",gap:8,flexWrap:"wrap",justifyContent:"center"}},
+React.createElement("span",{style:{background:"rgba(255,255,255,.15)",borderRadius:16,padding:"4px 12px",fontSize:12}},"👶 Baby-Friendly"),
+React.createElement("span",{style:{background:"rgba(255,255,255,.15)",borderRadius:16,padding:"4px 12px",fontSize:12}},"📋 Multiple Options per Port")
+)
+),
+// Tabs
+React.createElement("div",{style:{display:"flex",gap:5,overflowX:"auto",paddingBottom:6,marginBottom:20,WebkitOverflowScrolling:"touch"}},
+DAYS.map((d,i)=>React.createElement("button",{key:i,onClick:()=>{setActiveDay(i);setShowPacking(false);},
+style:{flex:"0 0 auto",padding:"8px 12px",border:activeDay===i&&!showPacking?"2px solid #1b3a6b":"1px solid #d0d5dd",borderRadius:9,background:activeDay===i&&!showPacking?"#eef3fb":"white",cursor:"pointer",fontSize:12,fontWeight:activeDay===i&&!showPacking?700:400,color:activeDay===i&&!showPacking?"#1b3a6b":"#555",whiteSpace:"nowrap"}},
+React.createElement("span",{style:{display:"block",fontSize:16,marginBottom:1}},d.icon),"Day ",d.day)),
+React.createElement("button",{onClick:()=>setShowPacking(true),
+style:{flex:"0 0 auto",padding:"8px 12px",border:showPacking?"2px solid #1b3a6b":"1px solid #d0d5dd",borderRadius:9,background:showPacking?"#eef3fb":"white",cursor:"pointer",fontSize:12,fontWeight:showPacking?700:400,color:showPacking?"#1b3a6b":"#555",whiteSpace:"nowrap"}},
+React.createElement("span",{style:{display:"block",fontSize:16,marginBottom:1}},"🎒"),"Packing")
+),
+// Content
+showPacking?
+React.createElement("div",null,
+React.createElement("h2",{style:{fontSize:20,margin:"0 0 16px"}},"Baby Cruise Packing Checklist"),
+["Must-Have","Recommended","Nice to Have"].map(cat=>
+React.createElement("div",{key:cat,style:{marginBottom:18}},
+React.createElement("div",{style:{fontSize:11,letterSpacing:1.5,textTransform:"uppercase",fontWeight:700,color:cat==="Must-Have"?"#b91c1c":cat==="Recommended"?"#b45309":"#6b7280",marginBottom:6}},cat),
+PACKING.filter(p=>p.cat===cat).map((p,i)=>
+React.createElement("label",{key:i,style:{display:"flex",alignItems:"center",gap:10,padding:"6px 0",borderBottom:"1px solid #f3f4f6",cursor:"pointer",fontSize:14}},
+React.createElement("input",{type:"checkbox",style:{width:17,height:17,accentColor:"#1b3a6b"}}),p.item))
+))
+):
+React.createElement("div",null,
+// Day header
+React.createElement("div",{style:{marginBottom:20}},
+React.createElement("div",{style:{display:"flex",alignItems:"baseline",gap:8,marginBottom:3}},
+React.createElement("span",{style:{fontSize:28}},current.icon),
+React.createElement("h2",{style:{margin:0,fontSize:20}},"Day ",current.day,": ",current.title)),
+React.createElement("div",{style:{fontSize:12,color:"#6b7280",marginLeft:36}},current.port),
+React.createElement("p",{style:{fontSize:14,color:"#374151",marginTop:6,marginLeft:36}},current.summary)),
+// Tips
+React.createElement("div",{style:{marginBottom:20}},
+React.createElement("div",{style:{fontSize:12,fontWeight:700,color:"#1b3a6b",textTransform:"uppercase",letterSpacing:1,marginBottom:8}},"Key Tips"),
+current.tips.map((t,i)=>React.createElement("div",{key:i,style:{fontSize:13,color:"#374151",padding:"6px 0 6px 14px",borderLeft:"2px solid #cbd5e1",marginBottom:4}},t))),
+// Baby tip
+React.createElement("div",{style:{padding:"12px 14px",background:"#fef2f2",borderRadius:10,border:"1px solid #fca5a5",marginBottom:24}},
+React.createElement("div",{style:{fontSize:11,fontWeight:700,color:"#991b1b",textTransform:"uppercase",letterSpacing:1,marginBottom:3}},"👶 Baby Tip"),
+React.createElement("p",{style:{margin:0,fontSize:13,color:"#7f1d1d"}},current.babyTip)),
+// Options
+current.options.length>0&&React.createElement("div",null,
+React.createElement("div",{style:{fontSize:12,fontWeight:700,color:"#1b3a6b",textTransform:"uppercase",letterSpacing:1,marginBottom:10}},
+"Excursion Options — Tap to Compare (",current.options.length," choices)"),
+current.options.map((opt,i)=>React.createElement(OptionCard,{key:i,opt:opt,isExpanded:!!expanded[activeDay+"-"+i],onToggle:()=>toggleOption(i)}))),
+// Nav
+React.createElement("div",{style:{display:"flex",justifyContent:"space-between",marginTop:24,paddingTop:14,borderTop:"1px solid #e5e7eb"}},
+React.createElement("button",{onClick:()=>{setActiveDay(Math.max(0,activeDay-1));setExpanded({});},disabled:activeDay===0,
+style:{padding:"9px 18px",borderRadius:8,border:"1px solid #d0d5dd",background:"white",cursor:activeDay===0?"default":"pointer",opacity:activeDay===0?.35:1,fontSize:13}},"← Previous"),
+React.createElement("button",{onClick:()=>{setActiveDay(Math.min(DAYS.length-1,activeDay+1));setExpanded({});},disabled:activeDay===DAYS.length-1,
+style:{padding:"9px 18px",borderRadius:8,border:"none",background:"#1b3a6b",color:"white",cursor:activeDay===DAYS.length-1?"default":"pointer",opacity:activeDay===DAYS.length-1?.35:1,fontSize:13}},"Next Day →"))
+),
+// Footer
+React.createElement("div",{style:{marginTop:28,padding:"12px 0",borderTop:"1px solid #e5e7eb",fontSize:11,color:"#9ca3af",textAlign:"center"}},
+"Compiled from Reddit, Cruise Critic, TripAdvisor & travel blog consensus · Tailored for families with infants under 1 year")
+);
+}
+
+ReactDOM.render(React.createElement(App),document.getElementById("root"));
+</script>
+</body>
+</html>
